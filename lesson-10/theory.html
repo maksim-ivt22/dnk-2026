@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Первый JavaScript — Теория</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №10</p><h1>Первый JavaScript</h1></header>
+    <section>
+      <h2>Результат занятия</h2>
+      <p>Вы подключите JavaScript к HTML, выведете первое сообщение в консоль и напишете программы, которые считают свободные места и продолжительность программы школьного фестиваля.</p>
+      <p>Понадобятся редактор кода, браузер и знание базовой структуры HTML. Все примеры можно выполнить локально.</p>
+    </section>
+    <section>
+      <h2>Как запустить программу</h2>
+      <p>HTML задаёт структуру страницы, CSS отвечает за её оформление, а JavaScript выполняет команды. Например, скрипт может сложить числа и вывести результат. Свяжите HTML и скрипт через <code>script</code> перед закрывающим тегом <code>&lt;/body&gt;</code>:</p>
+      <pre><code>&lt;script src="script.js"&gt;&lt;/script&gt;</code></pre>
+      <p>В файле <code>script.js</code> запишите <code>console.log("Привет, JavaScript!");</code>. Откройте HTML в браузере, затем откройте инструменты разработчика и вкладку Console (Консоль). Сохраните изменения и обновите страницу, чтобы снова запустить программу.</p>
+      <p><code>console.log()</code> выводит сообщение в консоль разработчика. С помощью консоли удобно проверять промежуточные значения и видеть ошибки.</p>
+    </section>
+    <section>
+      <h2>Переменные и типы данных</h2>
+      <p>Переменная хранит значение под именем. Используйте <code>const</code>, когда этому имени достаточно одного значения, и <code>let</code>, когда ему нужно присвоить новое. Выбирайте имена, по которым понятно, что хранится в переменной.</p>
+      <pre><code>const eventTitle = "Фестиваль идей";
+const capacity = 60;
+const registrationOpen = true;
+let visitors = 24;
+
+visitors = visitors + 6;
+
+console.log(visitors);                       // 30
+console.log(typeof eventTitle);               // string
+console.log(typeof capacity);                 // number
+console.log(typeof registrationOpen);         // boolean</code></pre>
+      <ul>
+        <li><code>string</code> — строка. Текст вроде <code>"Фестиваль идей"</code> и запись <code>"60"</code> в кавычках относятся к одному типу.</li>
+        <li><code>number</code> — число. Например, <code>60</code> или <code>2.5</code>.</li>
+        <li><code>boolean</code> — логическое значение <code>true</code> или <code>false</code>. Например, открыта ли регистрация.</li>
+      </ul>
+      <p>В строке <code>visitors = visitors + 6</code> JavaScript сначала вычисляет правую часть, затем записывает результат в <code>visitors</code>. Повторно писать <code>let</code> для этого имени в том же блоке не нужно.</p>
+      <details>
+        <summary>Какой тип у значения "true" в кавычках?</summary>
+        <p><code>string</code>. Без кавычек <code>true</code> имеет тип <code>boolean</code>.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Вычисления, сравнения и сообщения</h2>
+      <p>Операторы <code>+</code>, <code>-</code>, <code>*</code> и <code>/</code> складывают, вычитают, умножают и делят числа. Скобки помогают указать, какую часть выражения вычислить первой.</p>
+      <pre><code>console.log(2 + 3 * 4);    // 14
+console.log((2 + 3) * 4);  // 20
+console.log(4 + 2);        // 6
+console.log("4" + 2);      // "42"
+console.log(0 === 0);      // true
+console.log("0" === 0);    // false</code></pre>
+      <p>Плюс объединяет значения в строку, если хотя бы один операнд уже является строкой. Оператор <code>===</code> сравнивает значения без преобразования типов и возвращает <code>true</code> или <code>false</code>. Один знак <code>=</code> присваивает значение.</p>
+      <p>Чтобы вставить результат в сообщение, используйте шаблонную строку в обратных кавычках. Внутри <code>${...}</code> укажите переменную или выражение.</p>
+      <pre><code>const seatsLeft = 60 - 30;
+console.log(&#96;Свободно мест: ${seatsLeft}.&#96;); // Свободно мест: 30.</code></pre>
+      <details>
+        <summary>Что выведет console.log("10" + 5), и какого типа результат?</summary>
+        <p>В консоли появится 105. Это строка <code>"105"</code>. Для чисел <code>10 + 5</code> результатом будет число 15.</p>
+      </details>
+      <p><a href="practice.html">Перейти к первой программе</a></p>
+    </section>
+  </main>
+</body>
+</html>

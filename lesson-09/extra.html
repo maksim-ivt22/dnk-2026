@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML + CSS проект — Дополнительное задание</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №9 · Дополнительное задание</p><h1>Частые вопросы о фестивале</h1></header>
+    <section>
+      <h2>Добавьте раздел с вопросами</h2>
+      <p>Представьте, что посетители спрашивают, нужно ли записываться, сколько идёт программа и можно ли прийти в середине дня. Добавьте после раздела «Как прийти», внутри <code>main</code>, блок с ответами.</p>
+      <pre><code>&lt;section id="faq"&gt;
+  &lt;h2&gt;Частые вопросы&lt;/h2&gt;
+  &lt;details&gt;
+    &lt;summary&gt;Нужно ли записываться заранее?&lt;/summary&gt;
+    &lt;p&gt;Запись не нужна. Просто приходите к началу программы.&lt;/p&gt;
+  &lt;/details&gt;
+&lt;/section&gt;</code></pre>
+      <p>В шапке внутри <code>nav</code> добавьте ссылку <code>&lt;a href="#faq"&gt;Частые вопросы&lt;/a&gt;</code>. Браузер раскроет ответ при нажатии на <code>summary</code> благодаря встроенному поведению <code>details</code>.</p>
+    </section>
+    <section>
+      <h2>Доработайте и проверьте</h2>
+      <ol>
+        <li>Добавьте ещё два элемента <code>details</code> внутри того же раздела. Напишите короткие ответы, согласованные с программой фестиваля.</li>
+        <li>Задайте элементам <code>details</code> отступы и границы в <code>style.css</code>. Добавьте заметную рамку для <code>summary:focus-visible</code>.</li>
+        <li>На ширине 360 px перейдите к разделу из шапки, пройдите по вопросам клавишей Tab и раскройте каждый вопрос клавишей Enter или Пробел. Убедитесь, что при раскрытии длинного ответа страница по-прежнему помещается по ширине.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

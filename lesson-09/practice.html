@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML + CSS проект — Практика</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="theory.html">Теория и план занятия</a></nav>
+  <main>
+    <header><p>Занятие №9 · Практика</p><h1>Сайт школьного фестиваля</h1></header>
+    <p>Сделайте сайт «Фестиваль идей». Можно взять другую тему, если у неё есть дата, программа и место проведения. Достаточно редактора кода и браузера.</p>
+    <section>
+      <h2>1. Создайте папку и разметку</h2>
+      <p>Создайте папку <code>festival</code> и два файла внутри неё — <code>index.html</code> и <code>style.css</code>. Вставьте разметку в <code>index.html</code>. Откройте этот файл в браузере и нажмите на оба пункта меню.</p>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Фестиваль идей&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="site-header" id="top"&gt;
+    &lt;nav class="container menu" aria-label="Разделы сайта"&gt;
+      &lt;a href="#program"&gt;Программа&lt;/a&gt;
+      &lt;a href="#visit"&gt;Как прийти&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container"&gt;
+    &lt;section class="hero"&gt;
+      &lt;p&gt;&lt;time datetime="04-17"&gt;17 апреля&lt;/time&gt; · с 11:00&lt;/p&gt;
+      &lt;h1&gt;Фестиваль идей&lt;/h1&gt;
+      &lt;p&gt;Приходите посмотреть школьные проекты и попробовать себя в мастерских.&lt;/p&gt;
+      &lt;a class="action" href="#program"&gt;Посмотреть программу&lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;section id="program"&gt;
+      &lt;h2&gt;Программа&lt;/h2&gt;
+      &lt;div class="cards"&gt;
+        &lt;article class="card"&gt;
+          &lt;p&gt;&lt;time datetime="11:00"&gt;11:00&lt;/time&gt;&lt;/p&gt;
+          &lt;h3&gt;Выставка проектов&lt;/h3&gt;
+          &lt;p&gt;Познакомьтесь с работами школьных команд.&lt;/p&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="visit"&gt;
+      &lt;h2&gt;Как прийти&lt;/h2&gt;
+      &lt;p&gt;Вход свободный. Встречаемся в актовом зале школы.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="site-footer"&gt;
+    &lt;div class="container"&gt;
+      &lt;p&gt;Организатор — школьный совет.&lt;/p&gt;
+      &lt;a href="#top"&gt;К началу страницы&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Внутри <code>.cards</code> добавьте ещё два элемента <code>article</code> по образцу первого. Например, «Мастерская плакатов» в 11:45 и «Показ роботов» в 12:30. Содержимое атрибута <code>datetime</code> должно совпадать со временем, которое видно на карточке.</p>
+    </section>
+    <section>
+      <h2>2. Оформите страницу</h2>
+      <p>Добавьте в <code>style.css</code> общие правила. Сохраните файл и обновите страницу. Шапка и подвал должны стать тёмными, а содержимое — выровняться по общим краям.</p>
+      <pre><code>* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+  color: #17243b;
+  background: #f5f7fb;
+}
+
+.container {
+  max-width: 68rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header,
+.site-footer {
+  padding-block: 1rem;
+  color: white;
+  background: #17243b;
+}
+
+.site-header a,
+.site-footer a {
+  color: inherit;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+main &gt; section {
+  margin-block: 2rem;
+}
+
+.hero {
+  padding: clamp(1rem, 5vw, 3rem);
+  border-radius: 1rem;
+  background: #dceaff;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.15;
+}
+
+.action {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  background: #214e9a;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.action:focus-visible {
+  outline-color: #214e9a;
+}</code></pre>
+      <p><code>margin-inline: auto</code> центрирует контейнер, <code>padding-inline</code> оставляет место по бокам, а <code>clamp()</code> задаёт минимальный, гибкий и максимальный размер. Нажмите Tab несколько раз и найдите рамки фокуса на ссылках.</p>
+    </section>
+    <section>
+      <h2>3. Настройте сетку программы</h2>
+      <p>Добавьте правила в конец <code>style.css</code>. Откройте режим устройства в инструментах разработчика и сравните раскладку на ширине 360, 768 и 1200 px.</p>
+      <pre><code>.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  padding: 1rem;
+  border: 1px solid #c5d0e0;
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.card h3 {
+  margin-block: 0.5rem;
+}
+
+@media (min-width: 600px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}</code></pre>
+      <p>При ширине 360 px ожидается одна колонка, при 768 px — две, при 1200 px — три. Если число колонок не меняется, проверьте, где закрываются фигурные скобки и на каком элементе стоит класс <code>cards</code>.</p>
+    </section>
+    <section>
+      <h2>4. Доработайте сайт самостоятельно</h2>
+      <ol>
+        <li>Добавьте четвёртое мероприятие. Посмотрите, где оно окажется при трёх колонках.</li>
+        <li>Уточните место проведения и добавьте одно предложение о том, как найти вход. Используйте вымышленные сведения для учебного проекта.</li>
+        <li>Измените акцентный цвет приветственного блока или ссылки на программу. Убедитесь, что текст и рамка фокуса хорошо видны.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>5. Проверьте и покажите результат</h2>
+      <ul>
+        <li>На трёх ширинах проверьте число колонок, перенос меню и отсутствие горизонтальной прокрутки.</li>
+        <li>Нажмите все ссылки, включая «К началу страницы». Повторите проверку клавишами Tab и Enter.</li>
+        <li>Покажите преподавателю <code>index.html</code> и <code>style.css</code>. Объясните, как связаны <code>href</code> и <code>id</code> и какие правила меняют число колонок.</li>
+      </ul>
+      <details>
+        <summary>Что проверить, если результат отличается?</summary>
+        <ul>
+          <li>Страница без стилей — проверьте адрес <code>style.css</code> в теге <code>link</code> и убедитесь, что оба файла в одной папке.</li>
+          <li>У ссылки нет перехода — сверьте текст после <code>#</code> с <code>id</code> раздела. Каждое значение <code>id</code> должно встречаться один раз.</li>
+          <li>Карточка оказалась вне сетки — убедитесь, что её <code>article</code> находится внутри <code>.cards</code> на одном уровне с остальными карточками.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

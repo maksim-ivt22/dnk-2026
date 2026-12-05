@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Первый JavaScript — Дополнительное задание</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №10 · Дополнительное задание</p><h1>Смета для мастерской</h1></header>
+    <section>
+      <h2>Преобразуйте строку в число</h2>
+      <p>Организатор прислал текст «3»: столько наборов материалов заказали заранее. Нужны ещё два запасных набора. Один набор стоит 80 рублей. Добавьте в конец <code>script.js</code>:</p>
+      <pre><code>const requestedSets = "3";
+const spareSets = 2;
+const pricePerSet = 80;
+
+console.log(requestedSets + spareSets);         // "32"
+
+const totalSets = Number(requestedSets) + spareSets;
+console.log(totalSets);                         // 5</code></pre>
+      <p><code>Number()</code> преобразует строку с числом в числовое значение. Поэтому в первой проверке получается строка <code>"32"</code>, а во второй — число 5.</p>
+    </section>
+    <section>
+      <h2>Посчитайте стоимость</h2>
+      <ol>
+        <li>Вычислите стоимость всех наборов, используя <code>totalSets</code> и <code>pricePerSet</code>. Выведите её шаблонной строкой. Сумма должна составить 400 рублей.</li>
+        <li>Проверьте варианты <code>"0"</code> и <code>"8"</code>. Суммы с учётом запасных наборов должны составить 160 и 800 рублей.</li>
+        <li>Поставьте в <code>requestedSets</code> строку <code>"три"</code>. Посмотрите, что выведется, и объясните результат. Верните <code>"3"</code> и проверьте, что расчёт снова работает.</li>
+      </ol>
+      <details>
+        <summary>Что означает NaN в результате?</summary>
+        <p>JavaScript показывает <code>NaN</code>, когда значение вроде <code>"три"</code> не удаётся преобразовать в число через <code>Number()</code>. Если прибавить к <code>NaN</code> два или умножить его на цену, результат также будет <code>NaN</code>.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

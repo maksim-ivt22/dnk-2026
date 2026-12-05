@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Первый JavaScript — Практика</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="theory.html">Теория и план занятия</a></nav>
+  <main>
+    <header><p>Занятие №10 · Практика</p><h1>Первые программы для фестиваля</h1></header>
+    <p>Представьте, что вы помогаете организатору посчитать свободные места и длительность программы. Создайте папку <code>festival-js</code>. Все результаты этого задания вы будете смотреть в консоли браузера.</p>
+    <section>
+      <h2>1. Проверьте подключение скрипта</h2>
+      <p>Создайте в папке два файла — <code>index.html</code> и <code>script.js</code>. В HTML вставьте следующую разметку:</p>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Расчёты для фестиваля&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Расчёты для фестиваля&lt;/h1&gt;
+  &lt;p&gt;Откройте консоль браузера, чтобы посмотреть результаты.&lt;/p&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>В <code>script.js</code> запишите одну команду:</p>
+      <pre><code>console.log("Скрипт подключён.");</code></pre>
+      <p>Откройте <code>index.html</code> в браузере. В инструментах разработчика откройте вкладку Console (Консоль). После каждого изменения скрипта сохраняйте файл и обновляйте страницу. Убедитесь, что появилось сообщение «Скрипт подключён.»</p>
+    </section>
+    <section>
+      <h2>2. Запишите исходные данные</h2>
+      <p>В зале 60 мест. Пока зарегистрировались 24 человека. Добавьте код в конец <code>script.js</code>:</p>
+      <pre><code>const festivalName = "Фестиваль идей";
+const hallCapacity = 60;
+let registered = 24;
+
+console.log(festivalName);
+console.log(typeof festivalName, typeof hallCapacity);</code></pre>
+      <p>В консоли появятся название фестиваля и два типа — <code>string</code> и <code>number</code>. Объясните, почему количество зарегистрированных хранится в <code>let</code>.</p>
+    </section>
+    <section>
+      <h2>3. Посчитайте свободные места</h2>
+      <p>Зарегистрировались ещё 6 человек. Добавьте следующий блок ниже исходных данных:</p>
+      <pre><code>const newRegistrations = 6;
+registered = registered + newRegistrations;
+
+const seatsLeft = hallCapacity - registered;
+const isFull = seatsLeft === 0;
+
+console.log(&#96;Всего зарегистрировано: ${registered}.&#96;);
+console.log(&#96;Свободно мест: ${seatsLeft}.&#96;);
+console.log("Все места заняты?", isFull);
+console.log(typeof isFull);</code></pre>
+      <p>При исходных данных ожидаются 30 зарегистрированных, 30 свободных мест, значение <code>false</code> и тип <code>boolean</code>.</p>
+      <ol>
+        <li>Замените <code>6</code> на <code>36</code> в строке с <code>newRegistrations</code>. Перед обновлением страницы предскажите результат.</li>
+        <li>Сверьте с консолью. Должно получиться 60 зарегистрированных, 0 свободных мест и <code>true</code>. Затем верните значение 6.</li>
+      </ol>
+      <p>Для этой задачи выбирайте такое количество записавшихся, которое вмещается в зал. Обработку выхода за пределы можно будет добавить после изучения условий.</p>
+    </section>
+    <section>
+      <h2>4. Рассчитайте длительность программы</h2>
+      <p>В программе две мастерские по 35 минут и один перерыв на 15 минут. Добавьте ещё один блок в конец того же файла:</p>
+      <ol>
+        <li>Задайте через <code>const</code> три исходных числа. Подойдут имена <code>workshopCount</code>, <code>workshopMinutes</code> и <code>breakMinutes</code>.</li>
+        <li>Вычислите <code>totalMinutes</code>. Умножьте число мастерских на длительность одной и прибавьте перерыв. Используйте имена переменных в выражении.</li>
+        <li>Выведите результат шаблонной строкой. При исходных данных в консоли должно появиться «Длительность программы: 85 мин.»</li>
+        <li>Проверьте второй вариант — три мастерские по 30 минут и один перерыв 20 минут. Ожидается 110 минут.</li>
+      </ol>
+      <details>
+        <summary>Подсказка к формуле и выводу</summary>
+        <pre><code>const totalMinutes = workshopCount * workshopMinutes + breakMinutes;
+console.log(&#96;Длительность программы: ${totalMinutes} мин.&#96;);</code></pre>
+      </details>
+    </section>
+    <section>
+      <h2>5. Проверьте и покажите результат</h2>
+      <ul>
+        <li>Покажите преподавателю скрипт и вывод обеих программ. Продемонстрируйте, как результат меняется при обновлении исходных данных.</li>
+        <li>Объясните, где используется <code>let</code>, что возвращает сравнение <code>===</code> и почему числа для расчётов записаны без кавычек.</li>
+      </ul>
+      <details>
+        <summary>Что проверить, если в консоли ошибка или ничего нет?</summary>
+        <ul>
+          <li>Если сообщение не появилось, проверьте путь в атрибуте <code>src</code>, сохраните файл и обновите страницу.</li>
+          <li>При <code>SyntaxError</code> перейдите к указанной строке и проверьте кавычки, скобки и повторные объявления. Ошибка может оказаться строкой выше.</li>
+          <li>При <code>ReferenceError</code> проверьте точное написание имени: <code>hallCapacity</code> и <code>hallcapacity</code> — разные имена. Объявление должно быть раньше первого использования в вашем скрипте.</li>
+          <li>Если вместо суммы получилась склейка цифр, проверьте тип обоих значений через <code>typeof</code>.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
