@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python для веб-разработки — Теория</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №23</p><h1>Python для веб-разработки</h1></header>
+    <section>
+      <h2>Результат занятия</h2>
+      <p>Вы напишете консольный отчёт мини-метеостанции. Программа получит строку с показаниями, обработает её и выведет минимум, максимум и среднюю температуру. Такой же принцип пригодится на сервере: сначала получить данные, затем обработать их и подготовить ответ.</p>
+    </section>
+    <section>
+      <h2>Запуск и синтаксис</h2>
+      <p>Интерпретатор Python запускает файлы с расширением <code>.py</code>. Создайте файл <code>hello.py</code> с командой <code>print("Python запущен")</code> и выполните <code>python hello.py</code> в терминале из папки с файлом.</p>
+      <p>В Python после заголовка блока ставится двоеточие, а строки внутри блока выделяются отступом в четыре пробела. Логические значения пишутся как <code>True</code> и <code>False</code>, отсутствие значения обозначается <code>None</code>.</p>
+      <pre><code>temperature = -2
+if temperature &lt; 0:
+    print("Ниже нуля")
+else:
+    print("Ноль или выше")</code></pre>
+    </section>
+    <section>
+      <h2>Строки, списки и словари</h2>
+      <p><code>input()</code> возвращает строку. <code>split()</code> разбивает её по пробельным символам, а <code>int()</code> преобразует текст с целым числом. В списке порядок важен и индексы начинаются с нуля. В словаре к значению обращаются по ключу.</p>
+      <pre><code>raw = "-2 5 3"
+parts = raw.split()
+temperatures = []
+for part in parts:
+    temperatures.append(int(part))
+
+station = {"name": "Крыша", "readings": temperatures}
+print(station["readings"][0])  # -2</code></pre>
+      <details>
+        <summary>Какой тип у первого элемента parts, а какой у первого показания в temperatures?</summary>
+        <p>В <code>parts</code> это строка <code>"-2"</code>. В <code>temperatures</code> это целое число <code>-2</code> после преобразования.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Ошибки при преобразовании</h2>
+      <p>Если в строке встречается слово или дробь, <code>int()</code> сообщает об ошибке <code>ValueError</code>. Поместите преобразование в блок <code>try</code> и укажите в <code>except</code>, как программа должна действовать при такой ошибке.</p>
+      <pre><code>try:
+    value = int("сбой")
+except ValueError:
+    print("Ожидалось целое число")</code></pre>
+    </section>
+    <section>
+      <h2>Функции и модули</h2>
+      <p>Объявите функцию через <code>def</code>. Она получает значения через параметры и возвращает результат через <code>return</code>. В примере проверка пустого списка выполняется до деления.</p>
+      <pre><code>def average(values):
+    if not values:
+        return None
+    return sum(values) / len(values)
+
+print(average([-2, 5, 3]))  # 2.0</code></pre>
+      <p>Файл с функциями можно использовать как модуль. Если <code>average()</code> определена в соседнем файле <code>weather.py</code>, строка <code>from weather import average</code> делает её доступной в вашем скрипте.</p>
+      <details>
+        <summary>Что вернёт average([])?</summary>
+        <p><code>None</code>. Для пустого списка условие <code>not values</code> истинно, и функция завершится до вычисления среднего.</p>
+      </details>
+      <p><a href="practice.html">Перейти к отчёту метеостанции</a></p>
+    </section>
+  </main>
+</body>
+</html>

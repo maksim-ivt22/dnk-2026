@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django №2 — Models и Admin · Практика</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="theory.html">Теория</a></nav>
+  <main>
+    <header><p>Занятие №25 · Практика</p><h1>База данных для архива звуков</h1></header>
+    <p>Откройте проект <code>sound-atlas</code> из <a href="../django-01/practice.html">занятия №24</a>. Выполняйте команды из папки с <code>manage.py</code>. В macOS и Linux замените путь к Python на <code>./.venv/bin/python</code>.</p>
+    <section>
+      <h2>1. Объявите модель</h2>
+      <p>Остановите сервер клавишами Ctrl+C, если он ещё запущен. В <code>sounds/models.py</code> опишите название, место, описание и статус публикации:</p>
+      <pre><code>from django.db import models
+
+
+class Sound(models.Model):
+    title = models.CharField(max_length=100)
+    location = models.CharField(max_length=100)
+    description = models.TextField()
+    is_published = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title</code></pre>
+      <p>Один объект <code>Sound</code> — одно наблюдение. Новое наблюдение получит статус черновика, пока вы не отметите публикацию.</p>
+    </section>
+    <section>
+      <h2>2. Создайте таблицу</h2>
+      <pre><code>.\.venv\Scripts\python.exe manage.py makemigrations sounds
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py showmigrations sounds</code></pre>
+      <p>Проверьте, что в <code>sounds/migrations/</code> появился файл <code>0001_initial.py</code>, а команда <code>showmigrations</code> показала отметку <code>[X]</code> напротив этой миграции. Теперь таблица модели готова.</p>
+    </section>
+    <section>
+      <h2>3. Настройте админку и войдите</h2>
+      <p>Запишите в <code>sounds/admin.py</code>:</p>
+      <pre><code>from django.contrib import admin
+
+from .models import Sound
+
+
+@admin.register(Sound)
+class SoundAdmin(admin.ModelAdmin):
+    list_display = ("title", "location", "is_published")
+    search_fields = ("title", "location")
+    list_filter = ("is_published",)</code></pre>
+      <p>Создайте локального администратора и запустите сервер:</p>
+      <pre><code>.\.venv\Scripts\python.exe manage.py createsuperuser
+.\.venv\Scripts\python.exe manage.py runserver</code></pre>
+      <p>При создании пользователя выберите имя и пароль. Поле электронной почты можно пропустить. Символы пароля при вводе в терминале скрыты. Откройте <code>http://127.0.0.1:8000/admin/</code> и войдите с этими данными. В разделе <code>Sounds</code> откройте список записей.</p>
+    </section>
+    <section>
+      <h2>4. Добавьте наблюдения</h2>
+      <p>Создайте три записи через кнопку <i>Add sound</i>. Для каждой заполните описание одним предложением.</p>
+      <ul>
+        <li>«Ветровой флюгер» · место «Площадь» · опубликовано.</li>
+        <li>«Трамвай на повороте» · место «Депо» · опубликовано.</li>
+        <li>«Часы в переходе» · место «Переход» · черновик.</li>
+      </ul>
+      <p>Введите «Площадь» в строку поиска и убедитесь, что осталась одна запись. Очистите поиск, затем проверьте фильтр по статусу публикации. В списке черновиков должны быть только «Часы в переходе».</p>
+    </section>
+    <section>
+      <h2>5. Подключите базу к главной странице</h2>
+      <p>В <code>sounds/views.py</code> добавьте импорт модели рядом с импортом <code>render</code> и замените только функцию <code>index()</code>.</p>
+      <pre><code>from .models import Sound
+
+
+def index(request):
+    sounds = Sound.objects.filter(is_published=True).order_by("title", "pk")
+    return render(request, "sounds/index.html", {"sounds": sounds})</code></pre>
+      <p>Обновите главную страницу. На ней должны быть два опубликованных наблюдения, а в админке — три записи. Опубликуйте «Часы в переходе», обновите главную и найдите их в списке. Затем снова сделайте эту запись черновиком. Измените место у одного опубликованного наблюдения и проверьте, что после перезапуска сервера видите новое значение.</p>
+    </section>
+    <section>
+      <h2>6. Проверьте запросы и объясните результат</h2>
+      <p>В другом терминале из папки проекта запустите оболочку Django:</p>
+      <pre><code>.\.venv\Scripts\python.exe manage.py shell</code></pre>
+      <p>Введите команды Python по очереди:</p>
+      <pre><code>from sounds.models import Sound
+print(Sound.objects.count())                          # 3
+print(Sound.objects.filter(is_published=True).count()) # 2
+exit()</code></pre>
+      <p>Покажите преподавателю модель, список в админке и главную страницу. Объясните, какая команда создала файл миграции, какая подготовила таблицу и где отбираются опубликованные записи.</p>
+      <details>
+        <summary>Что проверить, если результат отличается?</summary>
+        <ul>
+          <li>Если таблица не найдена, проверьте статус миграции и запустите <code>migrate</code> из папки проекта.</li>
+          <li>Если раздел <code>Sounds</code> отсутствует, проверьте регистрацию приложения и модели.</li>
+          <li>Если главная по-прежнему выводит исходные примеры, проверьте, что её <code>index()</code> получает записи из базы.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

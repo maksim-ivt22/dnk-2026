@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django №1 — Первый сервер · Теория</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №24 · Django №1</p><h1>Первый сервер</h1></header>
+    <section>
+      <h2>Результат занятия</h2>
+      <p>Вы запустите «Архив городских звуков» на локальном сервере. На главной странице появится список звуков с местами наблюдения, а по адресу <code>/about/</code> — описание проекта. Понадобятся Python 3.13 или 3.14 и базовые навыки из <a href="../python-01/theory.html">занятия №23</a>.</p>
+    </section>
+    <section>
+      <h2>От запроса до страницы</h2>
+      <p>Когда браузер открывает адрес, он отправляет запрос. Django сверяет путь с правилами в <code>urls.py</code> и вызывает подходящую функцию-представление, или <i>view</i>. Она получает объект <code>request</code> и возвращает ответ.</p>
+      <pre aria-label="Путь запроса"><code>Браузер → запрос /about/
+        → маршрут в urls.py
+        → представление about(request)
+        → HTML-ответ → браузер</code></pre>
+      <p>Представление может вернуть текст через <code>HttpResponse()</code> или подготовить HTML из шаблона через <code>render()</code>. Если путь не совпал ни с одним правилом, сервер возвращает ответ со статусом 404.</p>
+    </section>
+    <section>
+      <h2>Проект и приложение</h2>
+      <p>Проект <code>config</code> хранит общие настройки и корневые маршруты. Приложение <code>sounds</code> содержит представления, маршруты и шаблоны архива. В одном проекте может быть несколько приложений.</p>
+      <pre><code>sound-atlas/
+  manage.py
+  config/
+    settings.py
+    urls.py
+  sounds/
+    views.py
+    urls.py
+    templates/
+      sounds/
+        index.html
+        about.html</code></pre>
+      <p>Проект передаёт запросы приложению через <code>include()</code>. Имена маршрутов позволяют строить ссылки в шаблонах через тег <code>url</code>: если путь поменяется, ссылки по тому же имени продолжат вести на него.</p>
+    </section>
+    <section>
+      <h2>Что получает шаблон</h2>
+      <p>Третий аргумент <code>render()</code> — словарь контекста. По его ключам шаблон получает данные. Например, если в контексте есть список <code>sounds</code>, шаблон может пройти по нему циклом и вывести название каждой записи.</p>
+      <pre><code>&lt;ul&gt;
+  {% for sound in sounds %}
+    &lt;li&gt;{{ sound.title }}&lt;/li&gt;
+  {% empty %}
+    &lt;li&gt;Записей пока нет.&lt;/li&gt;
+  {% endfor %}
+&lt;/ul&gt;</code></pre>
+      <p><code>{{ ... }}</code> выводит значение, а <code>{% ... %}</code> задаёт действие шаблона. Цикл отрабатывает на сервере, поэтому браузер получает готовые элементы списка.</p>
+      <details>
+        <summary>Где поменять путь /about/, а где текст этой страницы?</summary>
+        <p>Путь задаётся в <code>sounds/urls.py</code>. Текст страницы хранится в её шаблоне <code>about.html</code>.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Локальная среда</h2>
+      <p>Виртуальное окружение <code>.venv</code> хранит Python и пакеты проекта. В практике используется Django 6.1 и явный путь к Python этого окружения. Команда <code>runserver</code> запускает сервер разработки для проверки проекта на своём компьютере.</p>
+      <p>Официальная справка по установке, маршрутам и шаблонам. <a href="https://docs.djangoproject.com/en/6.1/intro/tutorial01/">Первый проект Django</a> · <a href="https://docs.djangoproject.com/en/6.1/intro/tutorial03/">Представления и шаблоны</a></p>
+      <p><a href="practice.html">Перейти к запуску сервера</a></p>
+    </section>
+  </main>
+</body>
+</html>

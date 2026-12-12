@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django №1 — Первый сервер · Практика</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="theory.html">Теория</a></nav>
+  <main>
+    <header><p>Занятие №24 · Практика</p><h1>Архив городских звуков</h1></header>
+    <p>Соберите небольшой сайт со звуковыми наблюдениями. В первой версии список будет храниться в Python, а на следующем занятии вы перенесёте записи в базу данных.</p>
+    <section>
+      <h2>1. Создайте окружение и проект</h2>
+      <p>Откройте в редакторе новую пустую папку <code>sound-atlas</code> и перейдите в неё в терминале. Проверьте <code>python --version</code>. Команды ниже предназначены для Windows PowerShell. Если из прошлого занятия вы запускаете Python через <code>py -3.13</code> или <code>py -3.14</code>, используйте эту команду в первой строке.</p>
+      <pre><code>python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "Django&gt;=6.1,&lt;6.2"
+.\.venv\Scripts\python.exe -m django --version
+.\.venv\Scripts\python.exe -m django startproject config .</code></pre>
+      <p>Для установки нужен интернет. Проверьте, что <code>django --version</code> показала версию 6.1.x, а в папке появился <code>manage.py</code>. Точка в конце команды создания проекта означает текущую папку.</p>
+      <p>На macOS и Linux для создания окружения используйте <code>python3</code>, а во всех следующих командах замените путь к Python на <code>./.venv/bin/python</code>.</p>
+    </section>
+    <section>
+      <h2>2. Запустите сервер разработки</h2>
+      <p>Выполните начальные миграции: они подготовят таблицы встроенных приложений. Затем запустите сервер из папки с <code>manage.py</code>.</p>
+      <pre><code>.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver</code></pre>
+      <p>Откройте <code>http://127.0.0.1:8000/</code>. Должна появиться стартовая страница Django. Остановите сервер клавишами Ctrl+C перед следующим шагом.</p>
+    </section>
+    <section>
+      <h2>3. Создайте приложение и первый маршрут</h2>
+      <pre><code>.\.venv\Scripts\python.exe manage.py startapp sounds</code></pre>
+      <p>Добавьте строку <code>"sounds.apps.SoundsConfig",</code> внутрь списка <code>INSTALLED_APPS</code> в <code>config/settings.py</code>. В файле <code>sounds/views.py</code> запишите первое представление:</p>
+      <pre><code>from django.http import HttpResponse
+
+
+def index(request):
+    return HttpResponse("Архив городских звуков")</code></pre>
+      <p>Создайте <code>sounds/urls.py</code>:</p>
+      <pre><code>from django.urls import path
+
+from . import views
+
+app_name = "sounds"
+urlpatterns = [
+    path("", views.index, name="index"),
+]</code></pre>
+      <p>В <code>config/urls.py</code> подключите маршруты приложения:</p>
+      <pre><code>from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", include("sounds.urls")),
+]</code></pre>
+      <p>Снова запустите <code>manage.py runserver</code> через Python окружения. На главной должна появиться строка «Архив городских звуков». По адресу <code>/missing/</code> Django вернёт статус 404.</p>
+    </section>
+    <section>
+      <h2>4. Передайте данные в шаблон</h2>
+      <p>Замените содержимое <code>sounds/views.py</code>. Представление <code>index()</code> передаст список через контекст шаблона, а <code>about()</code> откроет соседний шаблон.</p>
+      <pre><code>from django.shortcuts import render
+
+
+def index(request):
+    sounds = [
+        {"title": "Ветровой флюгер", "location": "Площадь"},
+        {"title": "Трамвай на повороте", "location": "Депо"},
+    ]
+    return render(request, "sounds/index.html", {"sounds": sounds})
+
+
+def about(request):
+    return render(request, "sounds/about.html")</code></pre>
+      <p>В <code>sounds/urls.py</code> добавьте в список <code>urlpatterns</code> ещё один маршрут. Сохраните маршрут главной страницы.</p>
+      <pre><code>path("about/", views.about, name="about"),</code></pre>
+      <p>Создайте папку <code>templates</code> внутри приложения <code>sounds</code>, а внутри неё — папку <code>sounds</code> для двух шаблонов. В первый файл <code>index.html</code> поместите:</p>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Архив городских звуков&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Архив городских звуков&lt;/h1&gt;
+    &lt;p&gt;&lt;a href="{% url 'sounds:about' %}"&gt;О проекте&lt;/a&gt;&lt;/p&gt;
+    &lt;ul&gt;
+      {% for sound in sounds %}
+        &lt;li&gt;{{ sound.title }} — {{ sound.location }}&lt;/li&gt;
+      {% empty %}
+        &lt;li&gt;Записей пока нет.&lt;/li&gt;
+      {% endfor %}
+    &lt;/ul&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Во второй файл <code>about.html</code> поместите:</p>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;О проекте&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;О проекте&lt;/h1&gt;
+    &lt;p&gt;Мы отмечаем характерные звуки города и места, где их слышно.&lt;/p&gt;
+    &lt;p&gt;&lt;a href="{% url 'sounds:index' %}"&gt;К архиву&lt;/a&gt;&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </section>
+    <section>
+      <h2>5. Проверьте страницы</h2>
+      <ul>
+        <li>Откройте главную, перейдите по ссылке «О проекте» и вернитесь к архиву.</li>
+        <li>Добавьте третье наблюдение в список в <code>views.py</code>. После обновления страницы оно должно появиться без правок шаблона.</li>
+        <li>Временно передайте пустой список и проверьте сообщение «Записей пока нет.». Затем верните список.</li>
+        <li>Покажите преподавателю, где объявлен маршрут, откуда берутся данные и где они выводятся.</li>
+      </ul>
+      <details>
+        <summary>Что проверить, если сервер или страница не запускаются?</summary>
+        <ul>
+          <li><code>No module named django</code> — проверьте путь к Python окружения и завершение установки.</li>
+          <li><code>TemplateDoesNotExist</code> — проверьте вложенность папок и регистрацию <code>sounds</code> в настройках.</li>
+          <li>Если порт 8000 занят, запустите <code>manage.py runserver 8001</code> через Python окружения и используйте адрес из терминала.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

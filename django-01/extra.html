@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django №1 — Дополнительное задание</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №24 · Дополнительное задание</p><h1>Памятка наблюдателя</h1></header>
+    <section>
+      <h2>Добавьте страницу в архив</h2>
+      <p>Создайте страницу <code>/guide/</code>, где объясняется, как описывать городской звук. Добавьте в <code>sounds/views.py</code> новое представление после существующих:</p>
+      <pre><code>def guide(request):
+    tips = [
+        "Укажите место, где слышен звук.",
+        "Опишите его характер: ровный, прерывистый или резкий.",
+        "Запишите, повторяется ли он.",
+    ]
+    return render(request, "sounds/guide.html", {"tips": tips})</code></pre>
+      <ol>
+        <li>В <code>sounds/urls.py</code> добавьте маршрут <code>guide/</code>, который вызывает <code>views.guide</code>. Дайте ему имя <code>guide</code>.</li>
+        <li>Создайте рядом с <code>about.html</code> шаблон <code>guide.html</code>. Выведите подсказки из контекста в нумерованном списке через <code>for</code>.</li>
+        <li>Добавьте на главную ссылку «Памятка» через тег <code>{% url 'sounds:guide' %}</code>. Со страницы памятки добавьте ссылку назад.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Проверьте ссылку по имени маршрута</h2>
+      <p>Нажмите «Памятка» и проверьте, что на странице видны три пункта. Временно измените путь в <code>urls.py</code> на <code>field-notes/</code>, сохранив имя <code>guide</code>. Обновите главную и проверьте, что ссылка ведёт по новому пути. Верните путь <code>guide/</code>.</p>
+    </section>
+  </main>
+</body>
+</html>

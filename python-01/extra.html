@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python для веб-разработки — Дополнительное задание</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №23 · Дополнительное задание</p><h1>Две серии наблюдений</h1></header>
+    <section>
+      <h2>Сравните средние температуры</h2>
+      <p>В той же папке создайте <code>compare.py</code>. Используйте функции из <code>weather.py</code> для двух серий показаний.</p>
+      <pre><code>from weather import parse_readings, summarize
+
+first, _ = parse_readings(input("Первая серия: "))
+second, _ = parse_readings(input("Вторая серия: "))
+first_summary = summarize(first)
+second_summary = summarize(second)</code></pre>
+      <p>Имя <code>_</code> показывает, что число пропусков в этом скрипте дальше не используется.</p>
+      <ol>
+        <li>Если хотя бы одна сводка равна <code>None</code>, выведите «Недостаточно данных».</li>
+        <li>Иначе вычтите среднее первой серии из среднего второй. Через <code>if</code>, <code>elif</code> и <code>else</code> выведите, выросла ли средняя, снизилась или осталась прежней. Для величины снижения возьмите модуль через <code>abs()</code>.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Проверьте четыре случая</h2>
+      <ul>
+        <li><code>-2 5 3</code> и <code>0 4 5</code> → средняя выросла на 1.0 °C.</li>
+        <li>Те же серии в обратном порядке → средняя снизилась на 1.0 °C.</li>
+        <li><code>0 4</code> и <code>2</code> → средняя не изменилась.</li>
+        <li><code>сбой</code> и <code>2</code> → недостаточно данных.</li>
+      </ul>
+      <p>Для сравнения возьмите значения из словарей. Округление до одного знака используйте при выводе результата.</p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django №2 — Дополнительное задание</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №25 · Дополнительное задание</p><h1>Страница одного наблюдения</h1></header>
+    <section>
+      <h2>Добавьте маршрут с номером записи</h2>
+      <p>В <code>sounds/urls.py</code> добавьте правило в <code>urlpatterns</code>. Конвертер <code>&lt;int:pk&gt;</code> передаст номер в представление как целое число.</p>
+      <pre><code>path("sounds/&lt;int:pk&gt;/", views.detail, name="detail"),</code></pre>
+      <p>В файле <code>sounds/views.py</code> добавьте <code>get_object_or_404</code> к импорту из <code>django.shortcuts</code> и создайте представление:</p>
+      <pre><code>def detail(request, pk):
+    sound = get_object_or_404(Sound, pk=pk, is_published=True)
+    return render(request, "sounds/detail.html", {"sound": sound})</code></pre>
+      <p>Поиск учитывает номер и статус. Если опубликованной записи с таким номером нет, Django возвращает статус 404.</p>
+    </section>
+    <section>
+      <h2>Свяжите список с новой страницей</h2>
+      <p>Создайте <code>detail.html</code> рядом с <code>index.html</code>. Выведите заголовок, место и описание через <code>{{ sound.title }}</code>, <code>{{ sound.location }}</code> и <code>{{ sound.description }}</code>. Добавьте ссылку назад с именем маршрута <code>sounds:index</code>.</p>
+      <p>В цикле шаблона главной страницы сделайте каждое название ссылкой:</p>
+      <pre><code>&lt;a href="{% url 'sounds:detail' sound.pk %}"&gt;{{ sound.title }}&lt;/a&gt;</code></pre>
+      <p>Откройте наблюдение из списка, затем снимите с него отметку публикации. При повторном открытии того же адреса проверьте статус 404. Проверьте также произвольный номер, которого нет в базе. Верните публикацию, чтобы ссылка снова появилась на главной.</p>
+    </section>
+  </main>
+</body>
+</html>

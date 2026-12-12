@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Django №2 — Models и Admin · Теория</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №25 · Django №2</p><h1>Models и Admin</h1></header>
+    <section>
+      <h2>Результат занятия</h2>
+      <p>Вы перенесёте записи «Архива городских звуков» в SQLite, добавите форму редактирования в админке и выведете на главную только опубликованные наблюдения. Понадобится рабочий проект из <a href="../django-01/practice.html">занятия №24</a>.</p>
+    </section>
+    <section>
+      <h2>Как модель описывает данные</h2>
+      <p>Модель — класс Python, который наследуется от <code>models.Model</code>. Для простой модели Django создаёт таблицу: её столбцы соответствуют полям класса, а сохранённый объект соответствует строке таблицы.</p>
+      <ul>
+        <li><code>CharField</code> хранит название или место. Параметр <code>max_length</code> задаёт максимальную длину.</li>
+        <li><code>TextField</code> подходит для развёрнутого описания.</li>
+        <li><code>BooleanField</code> хранит <code>True</code> или <code>False</code>. Значение <code>default=False</code> оставляет новые записи черновиками до публикации.</li>
+      </ul>
+      <p>Django добавляет поле <code>id</code>, если в модели не объявлен первичный ключ. Через <code>pk</code> можно обратиться к значению первичного ключа. Метод <code>__str__()</code> задаёт подпись объекта, которую видно, например, на странице его редактирования.</p>
+    </section>
+    <section>
+      <h2>От модели к таблице</h2>
+      <p><code>makemigrations sounds</code> записывает изменения модели в файл миграции. <code>migrate</code> применяет ещё не выполненные миграции к базе. В этом проекте база хранится в файле <code>db.sqlite3</code> рядом с <code>manage.py</code>.</p>
+      <pre aria-label="Схема миграций"><code>models.py
+  → makemigrations → файл миграции
+  → migrate        → таблица в SQLite</code></pre>
+      <details>
+        <summary>Почему сразу после изменения модели таблица в SQLite не поменялась?</summary>
+        <p>Правка Python-класса описывает новую структуру. Чтобы изменить таблицу, создайте миграцию и примените её к базе.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Админка и публичные страницы</h2>
+      <p>Админка — встроенный интерфейс Django для управления данными. Зарегистрируйте модель, чтобы в админке появилась форма, затем войдите под локальным пользователем, созданным командой <code>createsuperuser</code>. Настройки <code>list_display</code>, <code>search_fields</code> и <code>list_filter</code> добавляют колонки, поиск и фильтр в список записей.</p>
+      <p>Публичная страница обращается к базе через ORM — интерфейс Django для запросов из Python. Выражение ниже выбирает опубликованные записи и упорядочивает их по названию, а при совпадении — по первичному ключу.</p>
+      <pre><code>sounds = Sound.objects.filter(is_published=True).order_by("title", "pk")</code></pre>
+      <p>Результат запроса называется <i>QuerySet</i>. Его можно передать в шаблон под тем же ключом <code>sounds</code>, который использовался для списка в уроке №24. Цикл в шаблоне выведет объекты, обращаясь к <code>sound.title</code> и <code>sound.location</code>.</p>
+      <details>
+        <summary>Что увидит посетитель, если снять отметку публикации у последней записи?</summary>
+        <p>Запрос вернёт пустую выборку, и шаблон выведет «Записей пока нет.». В админке запись останется доступна для редактирования.</p>
+      </details>
+      <p>Официальная справка по моделям и настройкам админки. <a href="https://docs.djangoproject.com/en/6.1/intro/tutorial02/">Модели и миграции</a> · <a href="https://docs.djangoproject.com/en/6.1/ref/contrib/admin/">Админка Django</a></p>
+      <p><a href="practice.html">Перейти к работе с базой</a></p>
+    </section>
+  </main>
+</body>
+</html>

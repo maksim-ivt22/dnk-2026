@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python для веб-разработки — Практика</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="theory.html">Теория</a></nav>
+  <main>
+    <header><p>Занятие №23 · Практика</p><h1>Отчёт мини-метеостанции</h1></header>
+    <p>Станция передаёт показания одной строкой. Ожидаются целые числа через пробел, например <code>-2 5 3</code>. Программа посчитает сводку по корректным показаниям и сообщит, сколько значений пропустила.</p>
+    <section>
+      <h2>1. Проверьте Python</h2>
+      <p>Откройте терминал и выполните <code>python --version</code>. Для этого занятия и следующих уроков Django подойдёт Python 3.13 или 3.14. Если в Windows работает только команда <code>py -3.13</code>, используйте её вместо <code>python</code> при запуске скриптов, подставив установленную версию. В macOS и Linux команда обычно называется <code>python3</code>.</p>
+      <p>Создайте папку <code>weather-report</code>, откройте её в редакторе и перейдите в неё в терминале.</p>
+      <p>Загрузки Python доступны на официальном сайте. <a href="https://www.python.org/downloads/">Скачать Python</a></p>
+    </section>
+    <section>
+      <h2>2. Разберите показания</h2>
+      <p>В файле <code>weather.py</code> создайте функцию. Она возвращает два значения: список показаний и количество пропусков. Строка <code>readings, skipped = parse_readings(raw)</code> в следующем шаге запишет их в две переменные.</p>
+      <pre><code>def parse_readings(raw):
+    readings = []
+    skipped = 0
+    for part in raw.split():
+        try:
+            reading = int(part)
+        except ValueError:
+            skipped += 1
+        else:
+            readings.append(reading)
+    return readings, skipped</code></pre>
+      <p>У блока <code>try</code> ветка <code>else</code> выполняется после успешного преобразования, поэтому в список попадают только числа.</p>
+    </section>
+    <section>
+      <h2>3. Соберите сводку</h2>
+      <p>В том же файле объявите вторую функцию. Для непустого списка она вернёт словарь. Для пустого списка вернёт <code>None</code>.</p>
+      <pre><code>def summarize(readings):
+    if not readings:
+        return None
+
+    return {
+        "minimum": min(readings),
+        "maximum": max(readings),
+        "average": sum(readings) / len(readings),
+    }</code></pre>
+    </section>
+    <section>
+      <h2>4. Запустите отчёт</h2>
+      <p>Создайте рядом файл <code>report.py</code>. Он получает строку из терминала, вызывает функции и печатает результат. Формат <code>.1f</code> показывает один знак после десятичной точки.</p>
+      <pre><code>from weather import parse_readings, summarize
+
+raw = input("Температуры через пробел: ")
+readings, skipped = parse_readings(raw)
+summary = summarize(readings)
+
+if summary is None:
+    print("Нет корректных измерений.")
+else:
+    print(f"Минимум: {summary['minimum']} °C")
+    print(f"Максимум: {summary['maximum']} °C")
+    print(f"Среднее: {summary['average']:.1f} °C")
+
+print(f"Пропущено значений: {skipped}")</code></pre>
+      <p>Выполните <code>python report.py</code>. Введите строку, нажмите Enter и проверьте вывод. Для каждого нового варианта запускайте скрипт снова.</p>
+      <ul>
+        <li><code>-2 5 3</code> → минимум −2, максимум 5, среднее 2.0, пропусков 0.</li>
+        <li><code>сбой 4 -1 3.5</code> → минимум −1, максимум 4, среднее 1.5, пропусков 2.</li>
+        <li><code>сбой</code> → сообщение «Нет корректных измерений.», пропусков 1.</li>
+        <li>Пустая строка → то же сообщение, пропусков 0.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>5. Добавьте размах температур</h2>
+      <p>Добавьте в словарь поле <code>range</code>, равное максимуму минус минимум. Напечатайте размах в ветке, где есть сводка. Проверьте <code>-2 5 3</code> и <code>4</code>: ожидаются 7 и 0 °C. Покажите преподавателю оба файла и объясните, где проверяется вход и где формируется вывод.</p>
+      <details>
+        <summary>Что проверить при ошибке запуска?</summary>
+        <ul>
+          <li>Если Python не находит <code>report.py</code>, проверьте текущую папку и расширение файла.</li>
+          <li>Если модуль <code>weather</code> не найден, проверьте, что <code>weather.py</code> находится рядом с <code>report.py</code>.</li>
+          <li>При ошибке отступов сверьте вложенность блоков и используйте пробелы.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
