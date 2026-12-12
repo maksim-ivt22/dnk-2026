@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Массивы и объекты — Практика</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="theory.html">Теория</a></nav>
+  <main>
+    <header><p>Занятие №12 · Практика</p><h1>Каталог комнатных растений</h1></header>
+    <p>Составьте опись комнатных растений. Каждая запись хранит название растения, место и число горшков (<code>pots</code>). Например, для трёх горшков пеларгонии достаточно одной записи со значением <code>pots: 3</code>.</p>
+    <section>
+      <h2>1. Подготовьте страницу</h2>
+      <p>Создайте папку <code>plant-catalog</code> и два файла <code>index.html</code> и <code>script.js</code>. Скопируйте разметку и откройте HTML в браузере.</p>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Каталог растений&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Каталог растений&lt;/h1&gt;
+  &lt;p&gt;Откройте консоль браузера, чтобы посмотреть опись.&lt;/p&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Откройте вкладку Console (Консоль) в инструментах разработчика. После изменений сохраняйте <code>script.js</code> и обновляйте страницу.</p>
+    </section>
+    <section>
+      <h2>2. Запишите исходный каталог</h2>
+      <p>Сохраните три объекта в массиве <code>plants</code>. Выведите число записей и название первой.</p>
+      <pre><code>const plants = [
+  { name: "Хлорофитум", zone: "Окно", pots: 2 },
+  { name: "Сансевиерия", zone: "Стеллаж", pots: 1 },
+  { name: "Пеларгония", zone: "Окно", pots: 3 },
+];
+
+console.log("Записей в каталоге:", plants.length); // 3
+console.log("Первая запись:", plants[0].name);    // Хлорофитум</code></pre>
+      <p>Самостоятельно выведите место и число горшков из второй записи. Ожидаются «Стеллаж» и 1.</p>
+    </section>
+    <section>
+      <h2>3. Добавьте и обновите записи</h2>
+      <p>Добавьте в каталог алоэ в одном горшке. Затем измените первую запись: теперь у хлорофитума три горшка.</p>
+      <pre><code>plants.push({ name: "Алоэ", zone: "Окно", pots: 1 });
+plants[0].pots = 3;
+
+console.log("Записей после добавления:", plants.length); // 4
+console.log("Горшков хлорофитума:", plants[0].pots);     // 3</code></pre>
+      <p>Объясните, почему первая команда увеличила число записей, а вторая изменила только свойство одного объекта.</p>
+    </section>
+    <section>
+      <h2>4. Посчитайте горшки и сделайте выборку</h2>
+      <p>Сначала пройдите по всему массиву циклом <code>for...of</code>. Затем вызовите <code>filter()</code> и выведите названия растений из полученной выборки.</p>
+      <pre><code>let totalPots = 0;
+for (const plant of plants) {
+  totalPots += plant.pots;
+}
+console.log("Всего горшков:", totalPots); // 8
+
+function isByWindow(plant) {
+  return plant.zone === "Окно";
+}
+
+const windowPlants = plants.filter(isByWindow);
+console.log("Записей у окна:", windowPlants.length); // 3
+for (const plant of windowPlants) {
+  console.log(plant.name);
+}</code></pre>
+      <p>В выборке должны оказаться хлорофитум, пеларгония и алоэ в исходном порядке. Снова выведите <code>plants.length</code>, чтобы проверить, что в каталоге по-прежнему четыре записи.</p>
+    </section>
+    <section>
+      <h2>5. Самостоятельно посчитайте горшки по месту</h2>
+      <p>Напишите функцию <code>countPotsInZone(zone)</code>. Она должна обходить весь каталог и прибавлять горшки только из записей, у которых свойство <code>zone</code> совпадает с параметром. Верните сумму после цикла.</p>
+      <pre><code>console.log(countPotsInZone("Окно"));    // 7
+console.log(countPotsInZone("Стеллаж")); // 1
+console.log(countPotsInZone("Полка"));   // 0</code></pre>
+      <details>
+        <summary>Подсказка к подсчёту</summary>
+        <p>Объявите внутри функции счётчик со значением 0. В цикле проверяйте <code>plant.zone === zone</code> и прибавляйте <code>plant.pots</code> внутри этой ветки.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Проверьте и покажите результат</h2>
+      <ul>
+        <li>Покажите каталог после изменения, список растений у окна и три результата <code>countPotsInZone()</code>.</li>
+        <li>Объясните на примере окна, почему там 3 записи и 7 горшков.</li>
+        <li>Временно добавьте на стеллаж ещё одну запись с двумя горшками перед расчётами. Проверьте, что общий результат стал 10, а на стеллаже стало 3 горшка. Уберите временную запись после проверки.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

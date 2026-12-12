@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Условия и функции — Практика</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="theory.html">Теория</a></nav>
+  <main>
+    <header><p>Занятие №11 · Практика</p><h1>Калькулятор стоимости печати</h1></header>
+    <p>В учебной копировальной мастерской печать стоит 6 рублей за страницу. Со всего заказа вычитают 5 рублей при объёме от 10 страниц или 10 рублей при объёме от 50 страниц. Скидки не складываются.</p>
+    <section>
+      <h2>1. Подготовьте страницу</h2>
+      <p>Создайте папку <code>print-calculator</code>. Внутри создайте <code>index.html</code> и <code>script.js</code>. В HTML вставьте разметку и откройте страницу в браузере.</p>
+      <pre><code>&lt;!doctype html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Калькулятор печати&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Калькулятор печати&lt;/h1&gt;
+  &lt;p&gt;Результаты расчётов появятся в консоли браузера.&lt;/p&gt;
+  &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p>Откройте вкладку Console (Консоль) в инструментах разработчика. После каждого шага сохраняйте <code>script.js</code> и обновляйте страницу.</p>
+    </section>
+    <section>
+      <h2>2. Выберите скидку</h2>
+      <p>Добавьте в <code>script.js</code> функцию, которая получает целое положительное число страниц и возвращает размер скидки. Начните с большего порога: у заказа из 50 страниц выполняются обе проверки, а применить нужно скидку в 10 рублей.</p>
+      <pre><code>function getDiscount(pageCount) {
+  if (pageCount &gt;= 50) {
+    return 10;
+  } else if (pageCount &gt;= 10) {
+    return 5;
+  } else {
+    return 0;
+  }
+}
+
+console.log(getDiscount(9));  // 0
+console.log(getDiscount(10)); // 5
+console.log(getDiscount(50)); // 10</code></pre>
+      <p>Временно поставьте ветку «от 10 страниц» первой, сохранив в ней скидку 5 рублей. Проверьте заказ на 50 страниц и восстановите исходный порядок.</p>
+    </section>
+    <section>
+      <h2>3. Проверьте данные и рассчитайте цену</h2>
+      <p>Под первым блоком добавьте функцию для расчёта стоимости. Если число страниц дробное, меньше единицы или записано строкой, функция вернёт <code>null</code>. При допустимом значении она вызовет <code>getDiscount()</code> и вычтет скидку.</p>
+      <pre><code>function calculatePrintCost(pageCount) {
+  if (!Number.isInteger(pageCount) || pageCount &lt; 1) {
+    return null;
+  }
+
+  const pricePerPage = 6;
+  return pageCount * pricePerPage - getDiscount(pageCount);
+}
+
+console.log(calculatePrintCost(10));   // 55
+console.log(calculatePrintCost(50));   // 290
+console.log(calculatePrintCost(0));    // null
+console.log(calculatePrintCost(2.5));  // null
+console.log(calculatePrintCost("10")); // null</code></pre>
+      <p>Проверьте границы скидок самостоятельно. Для 9, 10 и 11 страниц ожидаются 54, 55 и 61 рубль, а для 49, 50 и 51 страницы — 289, 290 и 296 рублей.</p>
+    </section>
+    <section>
+      <h2>4. Выведите цены для нескольких заказов</h2>
+      <p>Добавьте цикл в конец файла. Сначала он рассчитает стоимость 8 страниц, затем увеличит число страниц на единицу и повторит расчёт. Включите обе границы диапазона.</p>
+      <pre><code>for (let pages = 8; pages &lt;= 12; pages += 1) {
+  const cost = calculatePrintCost(pages);
+  console.log(&#96;${pages} стр. — ${cost} руб.&#96;);
+}</code></pre>
+      <p>Должно появиться пять строк, от «8 стр. — 48 руб.» до «12 стр. — 67 руб.». Измените диапазон на 48–52 и проверьте переход ко второй скидке.</p>
+    </section>
+    <section>
+      <h2>5. Самостоятельно посчитайте пачки бумаги</h2>
+      <p>Для односторонней печати заказа на 45 страниц нужно 45 листов. Из шкафа можно брать целые пачки по 20 листов. Добавьте отдельный расчёт: с помощью <code>while</code> берите по одной пачке, пока в запасе не будет достаточно листов.</p>
+      <ol>
+        <li>Начните с нулевого запаса листов и нуля пачек.</li>
+        <li>Внутри цикла увеличивайте запас на 20, а счётчик пачек — на 1.</li>
+        <li>После цикла выведите число взятых пачек и остаток листов. Для 45 страниц ожидаются 3 пачки и 15 листов остатка. Для ровно 40 страниц — 2 пачки и 0 листов остатка.</li>
+      </ol>
+      <details>
+        <summary>Подсказка к условию цикла</summary>
+        <p>Если заказ хранится в <code>orderPages</code>, а запас в <code>loadedSheets</code>, продолжайте цикл, пока <code>loadedSheets &lt; orderPages</code>. Остаток — это <code>loadedSheets - orderPages</code>.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Проверьте и покажите результат</h2>
+      <ul>
+        <li>Покажите вывод для объёмов 9, 10, 49 и 50 страниц и для ошибочного значения 0.</li>
+        <li>Объясните, где функция отдаёт результат, где он выводится в консоль и почему проверка от 50 страниц идёт первой.</li>
+        <li>Покажите, где цикл <code>for</code> увеличивает счётчик и какая переменная приближает <code>while</code> к остановке.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

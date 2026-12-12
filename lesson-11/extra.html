@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Условия и функции — Дополнительное задание</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №11 · Дополнительное задание</p><h1>Печать с переплётом</h1></header>
+    <section>
+      <h2>Добавьте услугу к калькулятору</h2>
+      <p>Переплёт стоит 35 рублей и доступен для заказов до 40 страниц включительно. Добавьте в конец <code>script.js</code> функцию <code>calculateOrderCost</code> с двумя параметрами: число страниц <code>pageCount</code> и признак переплёта <code>needsBinding</code>. Второй параметр принимает <code>true</code> для заказа с переплётом и <code>false</code> для заказа только на печать.</p>
+      <ol>
+        <li>Вызовите <code>calculatePrintCost()</code> и передайте ей число страниц. Если она вернула <code>null</code>, завершите расчёт с тем же результатом.</li>
+        <li>При заказе переплёта проверьте объём. Свыше 40 страниц верните <code>null</code>, в остальных случаях прибавьте к стоимости печати 35 рублей.</li>
+        <li>Если переплёт не заказан, верните стоимость печати.</li>
+      </ol>
+      <details>
+        <summary>Подсказка к проверке ограничения</summary>
+        <p>Выражение <code>needsBinding &amp;&amp; pageCount &gt; 40</code> истинно, когда выполнены оба условия. Оператор <code>&amp;&amp;</code> означает «и».</p>
+      </details>
+    </section>
+    <section>
+      <h2>Проверьте функцию</h2>
+      <pre><code>console.log(calculateOrderCost(10, false)); // 55
+console.log(calculateOrderCost(10, true));  // 90
+console.log(calculateOrderCost(40, true));  // 270
+console.log(calculateOrderCost(41, true));  // null
+console.log(calculateOrderCost(41, false)); // 241
+console.log(calculateOrderCost(0, true));   // null</code></pre>
+      <p>Сравните результаты для 41 страницы с переплётом и без него. Покажите, в какой строке функция принимает разные решения для этих заказов.</p>
+    </section>
+  </main>
+</body>
+</html>

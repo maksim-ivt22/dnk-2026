@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Массивы и объекты — Дополнительное задание</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №12 · Дополнительное задание</p><h1>Поиск и перенос растений</h1></header>
+    <section>
+      <h2>Найдите запись по названию</h2>
+      <p>Дополните готовый <code>script.js</code>. Напишите функцию <code>findPlantByName(name)</code>. Обходите массив <code>plants</code> циклом <code>for...of</code> и сравнивайте <code>plant.name</code> с параметром через <code>===</code>. Верните первый совпавший объект сразу. Если цикл закончился без совпадений, верните <code>undefined</code>.</p>
+      <pre><code>console.log(findPlantByName("Алоэ"));  // объект с названием "Алоэ"
+console.log(findPlantByName("Агава")); // undefined</code></pre>
+    </section>
+    <section>
+      <h2>Обновите место найденного растения</h2>
+      <ol>
+        <li>Напишите <code>movePlant(name, newZone)</code>. Вызовите в ней <code>findPlantByName(name)</code> и сохраните результат.</li>
+        <li>Если результат равен <code>undefined</code>, верните <code>false</code>. Иначе присвойте свойству <code>zone</code> найденного объекта новое значение и верните <code>true</code>.</li>
+        <li>Вызовите функции в указанном порядке. Подсчитайте горшки по местам заново через <code>countPotsInZone()</code>.</li>
+      </ol>
+      <pre><code>console.log(movePlant("Алоэ", "Стеллаж")); // true
+console.log(movePlant("Агава", "Окно"));   // false
+console.log(countPotsInZone("Окно"));      // 6
+console.log(countPotsInZone("Стеллаж"));   // 2
+console.log(plants.length);               // 4</code></pre>
+      <p>Убедитесь, что после переноса всё ещё четыре записи и восемь горшков. Объясните, почему изменение свойства найденного объекта видно при новом обходе массива.</p>
+    </section>
+  </main>
+</body>
+</html>

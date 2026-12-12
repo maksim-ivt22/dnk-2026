@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Массивы и объекты — Теория</title>
+  <link rel="stylesheet" href="../course-lesson.css">
+</head>
+<body>
+  <nav aria-label="Материалы занятия"><a href="../index.html">Программа курса</a> <a href="practice.html">Практика</a></nav>
+  <main>
+    <header><p>Занятие №12</p><h1>Массивы и объекты</h1></header>
+    <section>
+      <h2>Результат занятия</h2>
+      <p>Вы соберёте каталог комнатных растений. Каждая запись будет хранить название, место и число горшков. Вы добавите и обновите записи, отберёте растения по месту и посчитаете горшки. Пригодятся условия, циклы и функции из <a href="../lesson-11/theory.html">занятия №11</a>.</p>
+    </section>
+    <section>
+      <h2>Массив хранит список</h2>
+      <p>Запишите элементы через запятую внутри квадратных скобок. Позиция элемента называется индексом. Первый индекс — 0. Свойство <code>length</code> показывает число элементов, а <code>push()</code> добавляет элемент в конец.</p>
+      <pre><code>const labels = ["Окно", "Стеллаж"];
+
+console.log(labels[0]);    // Окно
+console.log(labels.length); // 2
+labels.push("Полка");
+console.log(labels[2]);    // Полка
+console.log(labels[3]);    // undefined</code></pre>
+      <p>По отсутствующему индексу вы получите <code>undefined</code>. У непустого массива индекс последнего элемента равен <code>length - 1</code>.</p>
+      <details>
+        <summary>Как обратиться к последнему элементу массива labels?</summary>
+        <p><code>labels[labels.length - 1]</code>. После добавления «Полки» длина равна 3, а последний индекс равен 2.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Объект хранит свойства записи</h2>
+      <p>У одной записи может быть несколько связанных значений. Внутри фигурных скобок запишите пары «имя свойства — значение». К свойству обращайтесь через точку. Например, <code>plant.pots</code> означает число горшков в записи <code>plant</code>.</p>
+      <pre><code>const plant = {
+  name: "Аспидистра",
+  zone: "Стеллаж",
+  pots: 2,
+};
+
+console.log(plant.name); // Аспидистра
+plant.pots += 1;
+console.log(plant.pots); // 3</code></pre>
+      <p><code>const</code> сохраняет связь имени с тем же объектом. Его свойства можно менять. По той же причине можно добавлять элементы в массив, объявленный через <code>const</code>.</p>
+    </section>
+    <section>
+      <h2>Обход массива объектов</h2>
+      <p>Объедините записи в массив. Выражение <code>collection[0].name</code> сначала берёт первый объект, затем его свойство <code>name</code>.</p>
+      <pre><code>const collection = [
+  { name: "Фикус", zone: "Окно", pots: 2 },
+  { name: "Драцена", zone: "Стеллаж", pots: 1 },
+];
+
+let totalPots = 0;
+for (const item of collection) {
+  totalPots += item.pots;
+}
+
+console.log(totalPots); // 3</code></pre>
+      <p>Цикл <code>for...of</code> берёт по очереди каждый элемент массива. Здесь <code>item</code> — очередной объект, а <code>totalPots</code> — сумма, к которой на каждом проходе прибавляются его горшки.</p>
+    </section>
+    <section>
+      <h2>Отбор записей с filter()</h2>
+      <p>Передайте в <code>filter()</code> функцию, которая проверяет одну запись. Метод вызовет её для каждого элемента. Если функция вернёт <code>true</code>, элемент попадёт в новый массив.</p>
+      <pre><code>function isByWindow(plant) {
+  return plant.zone === "Окно";
+}
+
+const windowPlants = collection.filter(isByWindow);
+console.log(windowPlants.length); // 1</code></pre>
+      <p>В примере <code>filter()</code> получает саму функцию <code>isByWindow</code>. Запись <code>isByWindow()</code> вызвала бы её на месте. При отборе исходный массив сохраняет свои элементы, а новый содержит те же объекты, которые прошли проверку.</p>
+      <details>
+        <summary>Какой массив вернётся, если ни одна запись не подошла?</summary>
+        <p>Пустой массив <code>[]</code>. У него <code>length</code> равен нулю, и цикл <code>for...of</code> пропустит тело.</p>
+      </details>
+      <p><a href="practice.html">Перейти к созданию каталога</a></p>
+    </section>
+  </main>
+</body>
+</html>
